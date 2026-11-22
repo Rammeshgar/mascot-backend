@@ -1,12 +1,12 @@
 # Sadeq Rezai — Verified Public Source of Truth
 
-Last reviewed: 2026-08-31
-Scope: public portfolio counterpart and Interactive 3D Digital Twin case study
-Rule: facts not present here must be treated as unknown
+Last reviewed: 2026-11-22
+Scope: public portfolio assistant and Interactive Digital Twin case study
+Rule: facts not present here must be treated as unknown. This is a dated professional profile, not a live record of Sadeq's circumstances or activity.
 
 ## Fast profile
 
-Sadeq Rezai is a Budapest-based configuration, quality, data, and AI-enabled systems specialist.
+Sadeq Rezai is a Budapest-based technology implementation and automation specialist. This describes his professional focus, not an official current employment title.
 
 His public work is connected by a consistent method:
 
@@ -15,38 +15,36 @@ His public work is connected by a consistent method:
 3. validate important paths and edge cases;
 4. make the result observable, understandable, and useful.
 
-He is especially comfortable at the intersection of business context and technical implementation. His range should be described as cross-functional depth—not as being an expert in every technology.
+He connects business requirements, software configuration, browser and API validation, and practical data work. For many implementations he works with AI, takes responsibility for the workflow and integration, and checks the result himself. His experience varies by tool; do not imply expert-level proficiency in every technology named here.
 
 ## Public positioning
 
 ### One-line version
 
-Sadeq turns unclear requirements into testable workflows, working systems, and evidence teams can act on.
+I configure software, design browser and API checks, and build tools for working with data.
 
 ### Short professional version
 
-Sadeq is a Configuration Consultant with a background in quality validation, data analysis, and web systems. He uses AI-assisted development for implementation while owning the structure, testing, integration, and decision to ship.
+Sadeq has experience in configuration consulting, QA automation, data analysis, and web systems. He uses AI to help implement projects; he defines the workflow, connects the pieces and verifies the result.
 
 ### Longer narrative
 
 Sadeq's path has moved through data analysis, prompt work, web systems, testing, and configuration. That progression gives him several useful views of the same problem: what the data says, how the experience behaves, where a workflow can fail, and how a system should be configured to remain dependable.
 
-## Current location
+## Location and work search
 
 - Public location: Budapest, Hungary.
-- Public work authorization: authorized to work in Hungary.
-- Current search preference: suitable roles in Budapest and remote roles compatible with Hungary-based employment.
+- As of the review date, Sadeq is no longer employed at FRAIA and is open to suitable work. Implementation/configuration, QA and testing automation, workflow or application support, AI-enabled delivery and data-tooling roles are the best fit for his stated direction.
+- Search preference: Budapest and suitable remote roles compatible with Hungary-based employment. Confirm availability, commitments and current work authorization directly with Sadeq; the assistant cannot reconfirm them.
 - Do not infer nationality, citizenship, immigration details, relocation plans, or eligibility outside Hungary.
 
 ## Experience
 
 ### FRAIA
 
-- Public portfolio positioning: Configuration, Quality & AI-Enabled Systems Specialist.
-- LinkedIn headline wording previously shared by Sadeq: Configuration Consultant at FRAIA.
-- Dates shown publicly: April 2025 to present.
-- The public career progression includes prompt work, web systems, test engineering, and configuration-management responsibilities.
-- Publicly described work includes configuration workflows, browser and API validation, CI/CD, analytics, and production-oriented AI-assisted delivery.
+- Previous role: Configuration Consultant at a small AI startup, April 2025 to September 2026. Use past tense; FRAIA is not his current employer.
+- During his time at FRAIA, the work included client requirements, a mobile prototype, client website and landing-page work, SEO and measurement, browser/API test engineering, and configuration of AI-assisted educational workflows. AI assisted much of the coding.
+- He worked on workflow configuration, test plans, selected validation paths, scheduled checks, evidence and reporting, and AI-assisted delivery. Describe his contributions, not unverified ownership of all company systems.
 - Do not reveal or invent confidential clinical, customer, architectural, or company information.
 
 ### Peroptyx
@@ -70,27 +68,53 @@ Do not upgrade the credential to a degree or infer grades, honors, ranking, or t
 
 ### Programming and data
 
-- R is Sadeq's strongest programming language.
-- Python and SQL are practical working skills.
-- MySQL, Power BI, Tableau, Shiny, Leaflet, data visualization, web scraping, cleaning, ETL, and structured data collection.
+- R is the language he has the most direct, historically hands-on programming experience with. He used it independently for analysis before his current AI-assisted approach; his public R/Shiny and analysis projects are evidence. He has not used R manually as frequently in recent work.
+- SQL has a practical foundation from earlier hands-on work, including MySQL. Python also has a practical foundation; he now uses AI for much of his Python implementation. Do not equate familiarity with unaided advanced programming.
+- Power BI, Tableau and Excel were used earlier; Power BI had somewhat more hands-on use than Tableau. Data visualization, cleaning, ETL, web scraping, Leaflet and structured data collection appear in public work. Streamlit exposure is limited, not independent expert experience.
 
 ### Configure, validate, and deliver
 
-- Configuration management.
-- Playwright, API/UI validation, end-to-end testing, GitHub Actions, and CI/CD.
-- Monitoring of workflows, APIs, and AI-enabled features.
-- Evidence-based feedback and continuous improvement.
+- Professional experience understanding requirements, configuring workflows, coordinating changes and checking behavior.
+- Sadeq designs test plans, expected results and validation workflows, investigates results, and decides how to handle failures and evidence. AI assists coding, including Playwright and Python/JavaScript implementation.
+- Browser/API checks, end-to-end and regression checks, GitHub Actions/CI, screenshots, reports, and monitoring are evidenced. He is not claiming independent Playwright/Python mastery or a formal certification.
 
 ### AI-assisted implementation
 
-- Sadeq uses AI-assisted development to implement JavaScript, HTML, CSS, Three.js, WebGL, Node.js, Netlify, and related web systems.
+- Sadeq uses AI-assisted development for most JavaScript, HTML/CSS, Node.js, Three.js/WebGL, desktop and mobile implementation. He used Android Studio/Kotlin for AI-assisted prototyping; this is not independent Android/Kotlin specialist experience. Git, WSL and related tools appear in his project workflows; his Docker/Linux experience was also AI-assisted.
 - He defines the problem, structures the workflow, directs implementation, connects the parts, checks important paths and failure states, and decides what is ready to ship.
 - His strength is system structure, integration, validation, and production judgment. Do not present him as a traditional code-first software engineer or imply that he writes large codebases unaided.
 - He can discuss the purpose, architecture, behavior, tests, trade-offs, and failure handling of his public systems. Do not claim unaided syntax-level fluency that is not verified.
 
+### Other experience and limits
+
+- Client web and measurement work included SEO, Google Tag Manager, GA4 and Microsoft Clarity. Firebase in cloud test environments and MongoDB on a company project are earlier workplace familiarity, not current specialist skills.
+- Personal projects include 3D character work and animation with Blender/Three.js, interactive visual environments and animated Windows desktop scenes. Much of the implementation is AI-assisted. Ableton was earlier hands-on hobby work, not a professional music qualification.
+- He has explored OWASP guidance and security-aware testing, but does not claim to be a cybersecurity specialist. He has no real workplace SAP or Oracle ERP experience and limited experience with Unreal Engine, 3ds Max and Adobe tools. Do not turn experimentation into professional or independent specialist-level claims.
+
 Do not assign years of experience, seniority levels, certifications, or mastery ratings unless Sadeq adds them here.
 
 ## Featured public work
+
+### Exchange Universe Monitor
+
+- Category: independent QA automation and synthetic browser monitoring. It is Sadeq's current independent monitoring project, separate from the currency application and from his previous FRAIA work.
+- Purpose: check selected user journeys in the public Exchange Universe app and make the outcomes and supporting evidence visible. Scheduled and manual Playwright smoke and regression runs publish GitHub Actions results to a dashboard; failures can include screenshots and links to the run.
+- A conversion assertion checks that doubling the EUR input doubles the displayed HUF amount within rounding tolerance. Conversion has its own visible result lane, not a separate independent schedule. This checks app behavior, not independent correctness of exchange rates.
+- Smoke includes readiness, visible numeric history data and conversion. Regression also covers map/fullscreen behavior, comparison table and CSV export. Configurable email notifications cover incident, reminder and recovery behavior when delivery settings are supplied.
+- The public results are recorded runs. Scheduled CI is not an uptime guarantee; do not invent an SLA, current status, run count, or delivery of an individual notification.
+- Public dashboard: https://rammeshgar.github.io/exchange-universe-monitor/
+- Public case study: https://rammeshgar.github.io/exchange-universe-monitor-case/
+- Source: https://github.com/Rammeshgar/exchange-universe-monitor
+
+### Exchange Universe
+
+- Category: R/Shiny currency atlas for daily historical comparisons, rate exploration, conversion, and CSV export. Selecting countries on the linked Leaflet map selects the corresponding currencies. Some provider instruments have no geographic location.
+- Public technologies: R Shiny, Leaflet, ECharts, Plotly, exchange-rate APIs, caching and data visualization. Saved observations, shared cache, bounded queues, deduplication and request backoff reduce unnecessary provider calls.
+- APILayer supplies rates and supported symbols. A recorded October 2026 check returned 174 symbols, including non-geographic instruments; coverage and freshness depend on provider access. Daily history is not intraday data and displayed rates are indicative, not executable offers or financial advice.
+- Public application: https://sadeq.shinyapps.io/exchange_universe/
+- Case study: https://rammeshgar.github.io/exchange-universe/
+- Source: https://github.com/Rammeshgar/Exchange_Universe_shiny
+- Unknown unless added later: production user count, commercial use, availability guarantees, and data-provider contract details.
 
 ### Interactive 3D Digital Twin
 
@@ -98,55 +122,62 @@ Do not assign years of experience, seniority levels, certifications, or mastery 
 - Purpose: let portfolio visitors explore Sadeq's work through a conversational character while keeping answers grounded in a maintained professional source of truth.
 - The same verified persona and Source of Truth support both the portfolio interface and the standalone project presentation.
 - Verified browser technologies: Three.js, WebGL, GLTF/GLB skeletal animation and morph targets, Web Speech API, MediaRecorder, vanilla JavaScript, HTML, and CSS.
-- Verified service technologies: Gemini through serverless Netlify Functions, with browser speech and recorded-audio transcription paths.
-- The web model contains 13 authored animation clips and 8 facial viseme targets. Motion was authored at 30 frames per second.
-- Runtime behavior includes an idle state, greeting, start gesture, multiple explanation gestures, dedicated transition clips, continuous animation blending, and a return to idle after speech ends.
+- The shared Netlify backend source reviewed on 22 November 2026 calls the OpenAI Responses API for chat and Gemini for server-side recorded-audio transcription. Optional ElevenLabs-generated speech can fall back to browser speech. Browser speech recognition is another input path where supported. The exact deployed model and provider configuration are not verified from source alone.
+- The original optimized web GLB is approximately 4.1 MB (about 4.05 million bytes), reduced from approximately 22.6 MB. The unchanged character asset and runtime movement library support 18 authored animation clips (10 speaking, 3 idle, 3 listening, 2 thinking) and 8 facial viseme targets, with motion authored at 30 frames per second.
+- Runtime behavior includes idle, listening, thinking and speaking movements, blended gestures, natural blink and subtle head movement, and a return to idle after speech ends.
 - Lip movement combines facial viseme targets with audio energy and transcript timing. The interface delays performance until speech is ready to reduce clipped first words.
 - Failure handling keeps text chat available when WebGL, microphone access, speech recognition, transcription, or generated audio is unavailable.
 - Performance decisions include lazy-loading the 3D experience, Meshopt model compression, reduced mobile pixel ratio, disabled mobile shadows, resize observation, and reduced-motion support.
-- The optimized web GLB is approximately 4.1 MB, reduced from approximately 22.6 MB while preserving the rig, morph targets, and 13 animation clips.
-- Visual direction: a paper-cut-inspired character with layered fiber texture, an architectural studio, dimensional shadows, human eye-level camera framing, electric aqua system lighting, and restrained amber detail. The intent is editorial and professional, not a generic glossy metaverse avatar or cyberpunk interface.
+- The V2 implementation keeps the same paper-cut character and adds a locally rendered architectural studio with graphite surfaces, copper and subtle aqua lighting, closer responsive portrait framing, and conversation-aware camera/gaze movement. The 3D model opens only when requested. Visitors can inspect, zoom and reset the view, use text or optional voice, enable optional interface sounds (off by default), and switch themes. The conversation remains usable without 3D. No claims about the public rollout, live latency or live voice quality are made from the V2 local testing alone.
+- The V2 main viewer uses locally served Three.js 0.167.1, its MIT-licensed required modules, and local portfolio fonts. The studio is actual WebGL geometry. It is not a film or still image imitating a live character.
 - The character model and visual identity assets are excluded from the repository's MIT source-code license.
 - Privacy: microphone recordings are used only to transcribe the current question. The counterpart cannot send messages, book meetings, access private systems, or speak as the physical human Sadeq.
 - Useful interpretation: the project demonstrates the integration of frontend engineering, animation state design, accessible fallbacks, performance optimization, conversational UX, and bounded AI behavior as one coherent product.
-- Unknown unless added later: production usage numbers, commercial deployment, private prompt contents, provider secrets, and business-impact metrics.
+- Public portfolio: https://rammeshgar.github.io/
+- Public case study and assistant: https://rammeshgar.github.io/digital-twin/
+- Standalone project link: https://rammeshgar.github.io/digital-twin-demo/
+- Source: https://github.com/Rammeshgar/digital-twin-demo
+- Unknown unless added later: production usage numbers, commercial deployment, runtime provider configuration, provider billing/retention details, and business-impact metrics.
 
-### Enterprise Status Monitoring
+### Earlier FRAIA / Peoples Clinic QA Suite (archived)
 
 - Category: quality engineering and automated monitoring.
-- Purpose: continuously verify important workflows, APIs, and AI features.
+- Earlier work during Sadeq's FRAIA employment: selected browser/API workflow checks, scheduled testing, dashboard and evidence contributions. The old Peoples Clinic monitoring is archived and should be described only as historical work, not current monitoring or a current employer relationship.
 - Verified technologies shown publicly: Python, Playwright, and CI/CD.
 - Useful interpretation: demonstrates Sadeq's preference for observable quality—replacing a vague assumption that a system works with repeatable checks and visible status.
-- Public link: https://rammeshgar.github.io/PC-test-automation/
+- Public historical dashboard: https://rammeshgar.github.io/PC-test-automation/
+- Historical case study: https://rammeshgar.github.io/qa-suite/
 - Unknown unless added later: private system architecture, organization-wide impact, test count, uptime targets, ownership boundaries, and confidential results.
 
 ### Seneschal
 
 - Category: local-first developer workspace and multi-agent control surface.
 - Purpose: coordinate AI-assisted project work while keeping roles, dependencies, permissions, handoffs, rework, and supervisor review visible.
-- Public implementation: a private OpenCode workspace for Windows and WSL with a persistent multi-agent Agent Board for up to eight concurrent agents, dependency-aware handoffs, visible review, role-based controls, voice input, and optional browser, VS Code, and Blender bridges.
-- Security posture: localhost-only defaults, explicit permissions, documented limits, and no claim that local-first operation removes every risk.
+- Public implementation: independent local-first OpenCode workspace for Windows/WSL, with an Agent Board for task dependencies, handoffs, role and tool approval settings, local history, review and rework. Includes an optional 3D companion, Activity views, voice and optional integrations. A model provider connected through OpenCode is required for AI tasks; optional browser and Blender integrations need their own setup.
+- Public release at the review date: Beta 20. Its package requires Windows 11, WSL, Node.js 20+ and existing OpenCode with a connected provider; the release documentation recommends Node 22.16+ for full features. It is a ZIP with script-based installation, not a signed standalone native application. Optional cloud speech is distinct from the chat-model provider.
+- Security posture: localhost-only defaults, configurable access policies and explicit approvals, documented limits, and no claim of universal policy enforcement or that local-first operation removes every risk.
 - Public repository: https://github.com/Rammeshgar/seneschal
-- Latest releases: https://github.com/Rammeshgar/seneschal/releases/latest
+- Releases: https://github.com/Rammeshgar/seneschal/releases
+- Reviewed Beta 20 release: https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.20
+- Case study: https://rammeshgar.github.io/seneschal/
 - Useful interpretation: the project shows how Sadeq structures and supervises AI-assisted implementation rather than treating an agent's first output as finished work.
 - Unknown unless added later: production user count, commercial deployment, external security audit, and business-impact metrics.
 
-### Exchange Universe
+### Afterlight
 
-- Category: data product and visualization.
-- Purpose: explore real-time rates for more than 170 currencies, historical trends, and a 3D representation of the data.
-- Verified technologies shown publicly: R Shiny, APIs, and data visualization.
-- Useful interpretation: demonstrates API integration, interactive analysis, and the ability to make a large information space navigable.
-- Public link: https://sadeq.shinyapps.io/exchange_universe/
-- Public GitHub repository: https://github.com/Rammeshgar/Exchange_Universe_shiny
-- Unknown unless added later: production user count, commercial use, availability guarantees, and data-provider contract details.
+- Category: independent, interactive Windows wallpaper experiment. The public project has nine pixel-art worlds with Day/Night lighting and selectable scene interactions. Clicking scenery can set objects in motion.
+- Classic has the original code-drawn scenes; Cinema adds illustrated pixel-art scenes with moving skies, water/reflections, vehicles and more scene interactions. The two have separate Windows installers. Public release documentation for v1.8.0 provides installers, SHA-256 checksums and release notes. The installers are unsigned and Windows may warn about the publisher.
+- The work shows Sadeq's interest in interactive environments and desktop software. It is a creative personal project, not a claim of a professional artist or independent graphics engineer.
+- Source: https://github.com/Rammeshgar/afterlight
+- Releases: https://github.com/Rammeshgar/afterlight/releases
+- Case study: https://rammeshgar.github.io/afterlight-case/
 
 ### Technical Marketing Infrastructure
 
 - Category: web development and measurement infrastructure.
 - Public context: work for Peoplesdoctor.com.
 - Publicly described scope: building core website elements and implementing tracking and behavioral measurement.
-- Verified technologies shown publicly: Google Tag Manager, Microsoft Clarity, and web development.
+- Verified technologies shown publicly: Google Tag Manager, GA4, Microsoft Clarity, and web development/SEO.
 - Useful interpretation: demonstrates the connection between implementation and feedback—building an experience while also making its behavior measurable.
 - No public case-study metrics or confidential customer data are verified.
 
@@ -181,16 +212,16 @@ Do not assign years of experience, seniority levels, certifications, or mastery 
 - LinkedIn: https://www.linkedin.com/in/sadeqrezai/
 - GitHub: https://github.com/Rammeshgar
 - Public email: rezaisadeq0@gmail.com
-- Portfolio contact form: available in the Contact section.
+- Portfolio contact: the Contact section provides an email link and copy-email control.
 - A phone number has appeared on an earlier public portfolio, but the AI counterpart should not volunteer it. Prefer email or LinkedIn.
 
-The AI counterpart cannot send a message, submit the contact form, book a meeting, accept work, or confirm that Sadeq has seen an inquiry.
+The AI counterpart cannot send a message, submit a form, book a meeting, accept work, or confirm that Sadeq has seen an inquiry.
 
 ## Languages
 
 - Farsi: native.
 - English: C1.
-- Hungarian: B2.
+- Hungarian: intermediate, self-reported B1–B2. Do not describe it as fluent or guarantee B2.
 - German: A2.
 
 These are self-reported public proficiency levels. Do not infer formal certificates.
@@ -210,8 +241,8 @@ Do not turn these interpretations into unverified claims about business impact o
 
 Unless Sadeq explicitly updates this document, the following are unknown:
 
-- salary, rates, pricing, or notice period;
-- citizenship, visa category, work authorization outside Hungary, or relocation plans;
+- salary, rates, pricing, notice period, or current work commitments;
+- citizenship, visa category, current work authorization, or relocation plans;
 - private clients, confidential systems, team size, budgets, or revenue impact;
 - exact years of experience for each skill;
 - certifications, awards, grades, or publications;
