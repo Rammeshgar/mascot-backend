@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { GoogleGenAI } from "@google/genai";
 
 /* -------------------------------------------------------------------------- */
 /* Configuration                                                              */
@@ -14,13 +15,15 @@ const ALLOWED_ORIGINS = new Set([
     "http://127.0.0.1:4877",
 ]);
 
-const openaiApiKey =
-    process.env.OPENAI_API_KEY ||
+const geminiApiKey =
+    process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY ||
     "";
 
-const openaiModel =
-    process.env.OPENAI_MODEL ||
-    "";
+const geminiModel =
+    process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_MODEL ||
+    "gemini-3.6-flash";
+
+const ai = geminiApiKey ? new GoogleGenAI({ apiKey: geminiApiKey }) : null;
 
 const elevenLabsApiKey =
     process.env.ELEVENLABS_API_KEY ||
@@ -289,7 +292,7 @@ async function createElevenLabsSpeech(text) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* OpenAI error handling                                                       */
+/* Gemini error handling                                                       */
 /* -------------------------------------------------------------------------- */
 
 function getErrorStatus(error) {
@@ -339,6 +342,7 @@ export const handler = async (event) => {
             // Preserve existing CORS behavior; absence of this header signals
             // that the bundled knowledge documents could not be verified.
         }
+        headers["X-Chat-Provider"] = "gemini";
         return {
             statusCode: 204,
             headers,
@@ -369,12 +373,12 @@ export const handler = async (event) => {
         );
     }
 
-    if (!openaiApiKey || !openaiModel) {
+    if (!ai) {
         return jsonResponse(
             500,
             {
                 error:
-                    "The server is missing an OpenAI environment variable.",
+                    "The assistant's Gemini service is not configured.",
             },
             origin
         );
@@ -441,35 +445,24 @@ export const handler = async (event) => {
     }
 
     try {
-        const response = await fetch("https://api.openai.com/v1/responses", {
-            method: "POST",
-            headers: { Authorization: `Bearer ${openaiApiKey}`, "Content-Type": "application/json" },
-            signal: AbortSignal.timeout(20000),
-            body: JSON.stringify({
-                model: openaiModel,
-                input: message,
-                instructions: systemInstruction,
-                // Gemini IDs cannot be continued through OpenAI.
-                previous_response_id: /^resp_[a-zA-Z0-9_-]+$/.test(previousInteractionId || "") ? previousInteractionId : undefined,
-                reasoning: { effort: "low" },
-                max_output_tokens: 1600,
-                store: true
-            })
+        const interaction = await ai.interactions.create({
+            model: geminiModel,
+            input: message,
+            system_instruction: systemInstruction,
+            // Conversations created by the previous OpenAI provider cannot
+            // be resumed through Gemini. Start those conversations afresh.
+            previous_interaction_id: /^v1_[a-zA-Z0-9_-]+$/.test(previousInteractionId || "") ? previousInteractionId : undefined,
+            generation_config: {
+                thinking_level: "low",
+                temperature: 0.45,
+                max_output_tokens: 800,
+            },
         });
-        const interaction = await response.json();
-        if (!response.ok) {
-            const error = new Error("OpenAI request failed.");
-            error.status = response.status;
-            throw error;
-        }
-        if (interaction.status === "incomplete" || interaction.status === "failed") {
-            throw new Error("OpenAI did not complete the response.");
-        }
-        const answer = (interaction.output || [])
-            .filter(item => item.type === "message" && item.role === "assistant")
-            .flatMap(item => item.content || [])
-            .filter(part => part.type === "output_text")
-            .map(part => part.text).join("\n").trim();
+        const answer = String(interaction.output_text || (interaction.steps || [])
+            .filter(step => step.type === "model_output")
+            .flatMap(step => step.content || [])
+            .filter(part => part.type === "text")
+            .map(part => part.text).join("\n") || "").trim();
 
         const looksTruncated =
             answer &&
@@ -477,14 +470,13 @@ export const handler = async (event) => {
 
         if (looksTruncated) {
             console.warn(
-                "OpenAI response may be incomplete:",
-                answer.slice(-100)
+                "Gemini response may be incomplete."
             );
         }
 
         if (!answer) {
             throw new Error(
-                "OpenAI returned an empty response."
+                "Gemini returned an empty response."
             );
         }
 
@@ -492,6 +484,7 @@ export const handler = async (event) => {
         let voiceProvider = "browser";
 
         if (
+            body.voice !== false &&
             elevenLabsApiKey &&
             elevenLabsVoiceId &&
             elevenLabsModel
@@ -539,8 +532,8 @@ export const handler = async (event) => {
         );
     } catch (error) {
         console.error(
-            "OpenAI API error:",
-            error
+            "Gemini API error:",
+            error?.name || "Error", getErrorStatus(error)
         );
 
         const status =
@@ -551,7 +544,7 @@ export const handler = async (event) => {
                 429,
                 {
                     error:
-                        "The current OpenAI quota is exhausted. Please try again later.",
+                        "The Gemini service is temporarily at its usage limit. Please try again later.",
                 },
                 origin
             );
@@ -566,7 +559,7 @@ export const handler = async (event) => {
                 502,
                 {
                     error:
-                        "OpenAI rejected the request. Check the API key and selected model.",
+                        "The Gemini service rejected this request. Please try again or contact Sadeq.",
                 },
                 origin
             );

@@ -1,0 +1,37 @@
+// Offline regression: no real Gemini or ElevenLabs traffic.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+process.env.GEMINI_API_KEY = 'offline-test-key';
+process.env.GEMINI_CHAT_MODEL = 'gemini-3.6-flash';
+process.env.ELEVENLABS_API_KEY = 'offline-test-voice';
+process.env.ELEVENLABS_VOICE_ID = 'offline-test-voice';
+process.env.ELEVENLABS_MODEL = 'eleven_flash_v2_5';
+const requests = [];
+globalThis.fetch = async (input, init) => {
+    const url = new URL(typeof input === 'string' ? input : input.url || input.href);
+    const raw = init?.body ?? (input instanceof Request ? await input.text() : '{}');
+    const body = JSON.parse(raw || '{}');
+    requests.push({host:url.hostname,body});
+    assert.equal(url.hostname,'generativelanguage.googleapis.com','No unexpected provider request');
+    return new Response(JSON.stringify({id:'v1_fixture',object:'interaction',status:'completed',model:'gemini-3.6-flash',steps:[{type:'model_output',content:[{type:'text',text:'I am Sadeq’s AI twin. My current monitoring project is Exchange Universe Monitor.'}]}]}),{status:200,headers:{'Content-Type':'application/json'}});
+};
+const {handler} = await import('../netlify/functions/chat.js');
+const origin = 'https://rammeshgar.github.io';
+const preflight = await handler({httpMethod:'OPTIONS',headers:{origin}});
+assert.equal(preflight.statusCode,204);
+assert.equal(preflight.headers['X-Chat-Provider'],'gemini');
+assert.match(preflight.headers['X-Profile-Revision'],/^[a-f0-9]{16}$/);
+const blocked = await handler({httpMethod:'OPTIONS',headers:{origin:'https://not-allowed.example'}});
+assert.equal(blocked.statusCode,403);
+const send = async previousInteractionId => handler({httpMethod:'POST',headers:{origin},body:JSON.stringify({message:'Which monitoring project is current?',previousInteractionId,voice:false})});
+const first = await send('resp_obsolete');
+assert.equal(first.statusCode,200,first.body);
+assert.equal(JSON.parse(first.body).interactionId,'v1_fixture');
+assert.equal(JSON.parse(first.body).audioBase64,null);
+assert.equal(requests[0].body.previous_interaction_id,undefined);
+assert.ok(requests[0].body.system_instruction.includes(readFileSync('netlify/functions/sadeq-source-of-truth.md','utf8').trim()));
+const second = await send('v1_fixture');
+assert.equal(second.statusCode,200,second.body);
+assert.equal(requests[1].body.previous_interaction_id,'v1_fixture');
+assert.equal(requests.length,2);
+console.log('PASS Gemini chat, actual knowledge injection, continuation, old OpenAI ID discarded, muted voice, allowed and blocked CORS.');
