@@ -1,12 +1,12 @@
 # Sadeq Rezai — Verified Public Source of Truth
 
-Last reviewed: 2026-11-22
+Last reviewed: 2026-12-27
 Scope: public portfolio assistant and Interactive Digital Twin case study
 Rule: facts not present here must be treated as unknown. This is a dated professional profile, not a live record of Sadeq's circumstances or activity.
 
 ## Fast profile
 
-Sadeq Rezai is a Budapest-based technology implementation and automation specialist. This describes his professional focus, not an official current employment title.
+Sadeq Rezai is a Budapest-based implementation and QA automation specialist. This describes his professional focus, not an official current employment title.
 
 His public work is connected by a consistent method:
 
@@ -35,7 +35,7 @@ Sadeq's path has moved through data analysis, prompt work, web systems, testing,
 
 - Public location: Budapest, Hungary.
 - As of the review date, Sadeq is no longer employed at FRAIA and is open to suitable work. Implementation/configuration, QA and testing automation, workflow or application support, AI-enabled delivery and data-tooling roles are the best fit for his stated direction.
-- Search preference: Budapest and suitable remote roles compatible with Hungary-based employment. Confirm availability, commitments and current work authorization directly with Sadeq; the assistant cannot reconfirm them.
+- Search preference: Budapest and suitable remote roles compatible with Hungary-based employment. Sadeq reports that he is authorized to work in Hungary without visa sponsorship. Refer formal verification, start date and any other country to him directly. Do not discuss personal documents.
 - Do not infer nationality, citizenship, immigration details, relocation plans, or eligibility outside Hungary.
 
 ## Experience
@@ -70,7 +70,7 @@ Do not upgrade the credential to a degree or infer grades, honors, ranking, or t
 
 - R is the language he has the most direct, historically hands-on programming experience with. He used it independently for analysis before his current AI-assisted approach; his public R/Shiny and analysis projects are evidence. He has not used R manually as frequently in recent work.
 - SQL has a practical foundation from earlier hands-on work, including MySQL. Python also has a practical foundation; he now uses AI for much of his Python implementation. Do not equate familiarity with unaided advanced programming.
-- Power BI, Tableau and Excel were used earlier; Power BI had somewhat more hands-on use than Tableau. Data visualization, cleaning, ETL, web scraping, Leaflet and structured data collection appear in public work. Streamlit exposure is limited, not independent expert experience.
+- Word, Power BI, Tableau and Excel were used earlier; Power BI had somewhat more hands-on use than Tableau. Data visualization, cleaning, ETL, web scraping, Leaflet and structured data collection appear in public work. Streamlit exposure is limited, not independent expert experience.
 
 ### Configure, validate, and deliver
 
@@ -122,14 +122,15 @@ Do not assign years of experience, seniority levels, certifications, or mastery 
 - Purpose: let portfolio visitors explore Sadeq's work through a conversational character while keeping answers grounded in a maintained professional source of truth.
 - The same verified persona and Source of Truth support both the portfolio interface and the standalone project presentation.
 - Verified browser technologies: Three.js, WebGL, GLTF/GLB skeletal animation and morph targets, Web Speech API, MediaRecorder, vanilla JavaScript, HTML, and CSS.
-- The shared Netlify backend uses Google Gemini for chat through the Interactions API and for server-side recorded-audio transcription. Optional ElevenLabs-generated speech can fall back to browser speech. Browser speech recognition is another input path where supported. The exact deployed model is configurable; do not claim it from source alone.
+- The shared Netlify backend uses Google Gemini for chat through the Interactions API and for server-side recorded-audio transcription. Voice output is optional and uses ElevenLabs. If audio fails, read the text reply. Do not promise voice availability. Browser speech recognition is another input path where supported. The exact deployed model is configurable; do not claim it from source alone.
 - The original optimized web GLB is approximately 4.1 MB (about 4.05 million bytes), reduced from approximately 22.6 MB. The unchanged character asset and runtime movement library support 18 authored animation clips (10 speaking, 3 idle, 3 listening, 2 thinking) and 8 facial viseme targets, with motion authored at 30 frames per second.
 - Runtime behavior includes idle, listening, thinking and speaking movements, blended gestures, natural blink and subtle head movement, and a return to idle after speech ends.
 - Lip movement combines facial viseme targets with audio energy and transcript timing. The interface delays performance until speech is ready to reduce clipped first words.
 - Failure handling keeps text chat available when WebGL, microphone access, speech recognition, transcription, or generated audio is unavailable.
 - Performance decisions include lazy-loading the 3D experience, Meshopt model compression, reduced mobile pixel ratio, disabled mobile shadows, resize observation, and reduced-motion support.
-- The V2 implementation keeps the same paper-cut character and adds a locally rendered architectural studio with graphite surfaces, copper and subtle aqua lighting, closer responsive portrait framing, and conversation-aware camera/gaze movement. The 3D model opens only when requested. Visitors can inspect, zoom and reset the view, use text or optional voice, enable optional interface sounds (off by default), and switch themes. The conversation remains usable without 3D. No claims about the public rollout, live latency or live voice quality are made from the V2 local testing alone.
-- The V2 main viewer uses locally served Three.js 0.167.1, its MIT-licensed required modules, and local portfolio fonts. The studio is actual WebGL geometry. It is not a film or still image imitating a live character.
+- The Atelier is a Budapest studio. The original paper-cut character stands by the window. Wide view lets visitors tap objects. The desk connects to testing, the notebook to a conversion check, and the keyboard to Sadeq's interest in making music. Studio controls include location, follow, walk, rain and camera reset. Day and night change the room and the view.
+- The model uses the original face, hair and glasses. Walking uses adapted motion and the room is rendered in Three.js. The homepage portrait is separate from the on-demand conversation. Opening the studio does not send an AI question or start recording.
+- Portfolio examples use fixed demo data. The homepage lets a visitor introduce a 0.12 Ft discrepancy to exceed the 0.02 Ft tolerance. That demonstration says nothing about current service health. A saved portfolio note is distinct from a generated answer.
 - The character model and visual identity assets are excluded from the repository's MIT source-code license.
 - Privacy: microphone recordings are used only to transcribe the current question. The counterpart cannot send messages, book meetings, access private systems, or speak as the physical human Sadeq.
 - Useful interpretation: the project demonstrates the integration of frontend engineering, animation state design, accessible fallbacks, performance optimization, conversational UX, and bounded AI behavior as one coherent product.
@@ -154,11 +155,12 @@ Do not assign years of experience, seniority levels, certifications, or mastery 
 - Category: local-first developer workspace and multi-agent control surface.
 - Purpose: coordinate AI-assisted project work while keeping roles, dependencies, permissions, handoffs, rework, and supervisor review visible.
 - Public implementation: independent local-first OpenCode workspace for Windows/WSL, with an Agent Board for task dependencies, handoffs, role and tool approval settings, local history, review and rework. Includes an optional 3D companion, Activity views, voice and optional integrations. A model provider connected through OpenCode is required for AI tasks; optional browser and Blender integrations need their own setup.
-- Public release at the review date: Beta 20. Its package requires Windows 11, WSL, Node.js 20+ and existing OpenCode with a connected provider; the release documentation recommends Node 22.16+ for full features. It is a ZIP with script-based installation, not a signed standalone native application. Optional cloud speech is distinct from the chat-model provider.
+- On 27 December 2026 the most recent published prerelease was v0.2.1 Beta 31, with a desktop companion and compact phone experience. It supports a local Windows/WSL setup. Refer to the release notes for current requirements.
+- A clean Windows 11 installation exposed an engine startup problem that had not appeared on Sadeq's own machine. He reproduced the failure and verified the fix in the same VM. Activity shows plans, tools and available provider summaries. Never suggest the interface exposes private reasoning.
 - Security posture: localhost-only defaults, configurable access policies and explicit approvals, documented limits, and no claim of universal policy enforcement or that local-first operation removes every risk.
 - Public repository: https://github.com/Rammeshgar/seneschal
 - Releases: https://github.com/Rammeshgar/seneschal/releases
-- Reviewed Beta 20 release: https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.20
+- Reviewed release: https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.31
 - Case study: https://rammeshgar.github.io/seneschal/
 - Useful interpretation: the project shows how Sadeq structures and supervises AI-assisted implementation rather than treating an agent's first output as finished work.
 - Unknown unless added later: production user count, commercial deployment, external security audit, and business-impact metrics.
@@ -242,7 +244,7 @@ Do not turn these interpretations into unverified claims about business impact o
 Unless Sadeq explicitly updates this document, the following are unknown:
 
 - salary, rates, pricing, notice period, or current work commitments;
-- citizenship, visa category, current work authorization, or relocation plans;
+- citizenship, visa category, personal documents, or relocation plans;
 - private clients, confidential systems, team size, budgets, or revenue impact;
 - exact years of experience for each skill;
 - certifications, awards, grades, or publications;
