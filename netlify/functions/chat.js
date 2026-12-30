@@ -25,6 +25,24 @@ const geminiModel =
 
 const ai = geminiApiKey ? new GoogleGenAI({ apiKey: geminiApiKey }) : null;
 
+// Keep CORS and JSON under our control before the 30s hosting cutoff.
+// Bound the entire call, including reading the body and any SDK overhead.
+async function bounded(ms, run) {
+    const controller = new AbortController();
+    let timer;
+    try {
+        const deadline = new Promise((_, reject) => {
+            timer = setTimeout(() => {
+                reject(Object.assign(new Error("Provider deadline exceeded"), {status: 504}));
+                controller.abort();
+            }, ms);
+        });
+        return await Promise.race([run(controller.signal), deadline]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 const elevenLabsApiKey =
     process.env.ELEVENLABS_API_KEY ||
     "";
@@ -212,7 +230,7 @@ function getNumberEnvironmentVariable(
         : fallback;
 }
 
-async function createElevenLabsSpeech(text) {
+async function createElevenLabsSpeech(text, signal) {
     if (
         !elevenLabsApiKey ||
         !elevenLabsVoiceId
@@ -232,6 +250,7 @@ async function createElevenLabsSpeech(text) {
     );
 
     const response = await fetch(url, {
+        signal,
         method: "POST",
         headers: {
             "xi-api-key": elevenLabsApiKey,
@@ -313,6 +332,7 @@ function getErrorStatus(error) {
 /* -------------------------------------------------------------------------- */
 
 export const handler = async (event) => {
+    const started = Date.now();
     const method = String(
         event.httpMethod || "GET"
     ).toUpperCase();
@@ -343,6 +363,7 @@ export const handler = async (event) => {
             // that the bundled knowledge documents could not be verified.
         }
         headers["X-Chat-Provider"] = "gemini";
+        headers["X-Chat-Revision"] = "bounded-1";
         return {
             statusCode: 204,
             headers,
@@ -445,7 +466,7 @@ export const handler = async (event) => {
     }
 
     try {
-        const interaction = await ai.interactions.create({
+        const interaction = await bounded(19000, signal => ai.interactions.create({
             model: geminiModel,
             input: message,
             system_instruction: systemInstruction,
@@ -457,7 +478,7 @@ export const handler = async (event) => {
                 temperature: 0.45,
                 max_output_tokens: 800,
             },
-        });
+        }, {maxRetries: 0, fetchOptions: {signal}}));
         const answer = String(interaction.output_text || (interaction.steps || [])
             .filter(step => step.type === "model_output")
             .flatMap(step => step.content || [])
@@ -481,33 +502,24 @@ export const handler = async (event) => {
         }
 
         let audioBase64 = null;
-        let voiceProvider = "browser";
+        let voiceProvider = null;
+        const voiceBudget = Math.min(8000, 26000 - (Date.now() - started));
 
         if (
-            body.voice !== false &&
+            body.voice !== false && voiceBudget >= 1000 &&
             elevenLabsApiKey &&
             elevenLabsVoiceId &&
             elevenLabsModel
         ) {
             try {
-                audioBase64 =
-                    await createElevenLabsSpeech(
-                        answer
-                    );
+                audioBase64 = await bounded(voiceBudget, signal => createElevenLabsSpeech(answer, signal));
 
                 if (audioBase64) {
                     voiceProvider =
                         "elevenlabs";
                 }
             } catch (ttsError) {
-                /*
-                 * Do not fail the entire message when ElevenLabs fails.
-                 * mascot.js will use the browser voice as a fallback.
-                 */
-                console.error(
-                    "ElevenLabs TTS error:",
-                    ttsError
-                );
+                console.warn("Voice unavailable", getErrorStatus(ttsError), Date.now() - started);
             }
         }
 
@@ -533,11 +545,15 @@ export const handler = async (event) => {
     } catch (error) {
         console.error(
             "Gemini API error:",
-            error?.name || "Error", getErrorStatus(error)
+            error?.name || "Error", getErrorStatus(error), Date.now() - started
         );
 
         const status =
             getErrorStatus(error);
+
+        if (status === 504 || status === 408) {
+            return jsonResponse(504, {error: "The AI took too long to reply. Please try again."}, origin);
+        }
 
         if (status === 429) {
             return jsonResponse(

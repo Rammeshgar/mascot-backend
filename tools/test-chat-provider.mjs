@@ -34,4 +34,46 @@ const second = await send('v1_fixture');
 assert.equal(second.statusCode,200,second.body);
 assert.equal(requests[1].body.previous_interaction_id,'v1_fixture');
 assert.equal(requests.length,2);
+const realTimer = globalThis.setTimeout;
+const success = globalThis.fetch;
+const event = {httpMethod:'POST', headers:{origin}, body:JSON.stringify({message:'Test speech',voice:true})};
+try {
+    let attempts = 0;
+    globalThis.fetch = async () => {
+        attempts++;
+        return new Response('{"error":{"code":429,"message":"quota","status":"RESOURCE_EXHAUSTED"}}',
+            {status:429,headers:{'Content-Type':'application/json'}});
+    };
+    const limited = await send();
+    assert.equal(limited.statusCode,429);
+    assert.equal(limited.headers['Access-Control-Allow-Origin'],origin);
+    assert.equal(attempts,1);
+    globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, ms === 19000 || ms === 8000 ? 50 : ms, ...args);
+    let cancelled = 0;
+    globalThis.fetch = (input, init) => new Promise((_,reject) => {
+        (init?.signal || input.signal).addEventListener('abort', () => {
+            cancelled++;
+            reject(new Error('aborted'));
+        });
+    });
+    const slow = await send();
+    assert.equal(slow.statusCode,504);
+    assert.equal(slow.headers['Access-Control-Allow-Origin'],origin);
+    assert.equal(cancelled,1);
+    const hang = globalThis.fetch;
+    globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? hang(input,init) : success(input,init);
+    const text = await handler(event);
+    assert.equal(text.statusCode,200);
+    assert.ok(JSON.parse(text.body).answer);
+    assert.equal(JSON.parse(text.body).audioBase64,null);
+    assert.equal(cancelled,2);
+    globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? new Response('audio') : success(input,init);
+    const spoken = JSON.parse((await handler(event)).body);
+    assert.equal(spoken.voiceProvider,'elevenlabs');
+    assert.ok(spoken.audioBase64);
+} finally {
+    globalThis.fetch = success;
+    globalThis.setTimeout = realTimer;
+}
+console.log('PASS quota without retries, bounded chat and speech, CORS on error, text preservation and generated voice.');
 console.log('PASS Gemini chat, actual knowledge injection, continuation, old OpenAI ID discarded, muted voice, allowed and blocked CORS.');
