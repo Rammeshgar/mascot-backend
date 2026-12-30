@@ -24,6 +24,7 @@ const geminiModel =
     "gemini-3.6-flash";
 
 const ai = geminiApiKey ? new GoogleGenAI({ apiKey: geminiApiKey }) : null;
+const fallbackModel = process.env.GEMINI_CHAT_FALLBACK_MODEL ?? "gemini-3.1-flash-lite";
 
 // Keep CORS and JSON under our control before the 30s hosting cutoff.
 // Bound the entire call, including reading the body and any SDK overhead.
@@ -327,6 +328,23 @@ function getErrorStatus(error) {
         : 500;
 }
 
+async function requestInteraction(params) {
+    const request = (model, ms) => bounded(ms, signal =>
+        ai.interactions.create({...params, model}, {maxRetries: 0, fetchOptions: {signal}})
+    );
+    const canSwitch = fallbackModel && fallbackModel !== geminiModel;
+    try {
+        return await request(geminiModel, canSwitch ? 8500 : 19000);
+    } catch (error) {
+        const status = getErrorStatus(error);
+        // Never retry credentials, quota, validation or content errors.
+        if (!canSwitch || ![408,500,502,503,504].includes(status) ||
+            (status === 500 && !error?.status)) throw error;
+        console.warn("Temporary Gemini error, switching model once", status);
+        return request(fallbackModel, 10500);
+    }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Netlify Function                                                            */
 /* -------------------------------------------------------------------------- */
@@ -363,7 +381,7 @@ export const handler = async (event) => {
             // that the bundled knowledge documents could not be verified.
         }
         headers["X-Chat-Provider"] = "gemini";
-        headers["X-Chat-Revision"] = "bounded-1";
+        headers["X-Chat-Revision"] = "bounded-2";
         return {
             statusCode: 204,
             headers,
@@ -466,8 +484,7 @@ export const handler = async (event) => {
     }
 
     try {
-        const interaction = await bounded(19000, signal => ai.interactions.create({
-            model: geminiModel,
+        const interaction = await requestInteraction({
             input: message,
             system_instruction: systemInstruction,
             // Conversations created by the previous OpenAI provider cannot
@@ -478,7 +495,7 @@ export const handler = async (event) => {
                 temperature: 0.45,
                 max_output_tokens: 800,
             },
-        }, {maxRetries: 0, fetchOptions: {signal}}));
+        });
         const answer = String(interaction.output_text || (interaction.steps || [])
             .filter(step => step.type === "model_output")
             .flatMap(step => step.content || [])
@@ -553,6 +570,10 @@ export const handler = async (event) => {
 
         if (status === 504 || status === 408) {
             return jsonResponse(504, {error: "The AI took too long to reply. Please try again."}, origin);
+        }
+
+        if (status === 503) {
+            return jsonResponse(503, {error: "The AI service is temporarily busy. Please try again."}, origin);
         }
 
         if (status === 429) {

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 process.env.GEMINI_API_KEY = 'offline-test-key';
 process.env.GEMINI_CHAT_MODEL = 'gemini-3.6-flash';
+process.env.GEMINI_CHAT_FALLBACK_MODEL = 'gemini-3.1-flash-lite';
 process.env.ELEVENLABS_API_KEY = 'offline-test-voice';
 process.env.ELEVENLABS_VOICE_ID = 'offline-test-voice';
 process.env.ELEVENLABS_MODEL = 'eleven_flash_v2_5';
@@ -48,7 +49,18 @@ try {
     assert.equal(limited.statusCode,429);
     assert.equal(limited.headers['Access-Control-Allow-Origin'],origin);
     assert.equal(attempts,1);
-    globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, ms === 19000 || ms === 8000 ? 50 : ms, ...args);
+    const bodies = [];
+    globalThis.fetch = async (input,init) => {
+        bodies.push(JSON.parse(init?.body ?? await input.clone().text()));
+        if (bodies.length === 1) return new Response('{"error":{"code":503,"message":"busy","status":"UNAVAILABLE"}}',
+            {status:503,headers:{'Content-Type':'application/json'}});
+        return success(input,init);
+    };
+    assert.equal((await send('v1_fixture')).statusCode,200);
+    assert.equal(bodies.length,2);
+    assert.equal(bodies[1].model,'gemini-3.1-flash-lite');
+    assert.deepEqual(bodies[1],{...bodies[0],model:bodies[1].model});
+    globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, [8500,10500,8000].includes(ms) ? 50 : ms, ...args);
     let cancelled = 0;
     globalThis.fetch = (input, init) => new Promise((_,reject) => {
         (init?.signal || input.signal).addEventListener('abort', () => {
@@ -59,14 +71,14 @@ try {
     const slow = await send();
     assert.equal(slow.statusCode,504);
     assert.equal(slow.headers['Access-Control-Allow-Origin'],origin);
-    assert.equal(cancelled,1);
+    assert.equal(cancelled,2);
     const hang = globalThis.fetch;
     globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? hang(input,init) : success(input,init);
     const text = await handler(event);
     assert.equal(text.statusCode,200);
     assert.ok(JSON.parse(text.body).answer);
     assert.equal(JSON.parse(text.body).audioBase64,null);
-    assert.equal(cancelled,2);
+    assert.equal(cancelled,3);
     globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? new Response('audio') : success(input,init);
     const spoken = JSON.parse((await handler(event)).body);
     assert.equal(spoken.voiceProvider,'elevenlabs');
