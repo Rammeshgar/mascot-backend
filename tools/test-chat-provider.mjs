@@ -30,6 +30,7 @@ const first = await send('resp_obsolete');
 assert.equal(first.statusCode,200,first.body);
 assert.equal(JSON.parse(first.body).interactionId,'v1_fixture');
 assert.equal(JSON.parse(first.body).audioBase64,null);
+assert.equal(JSON.parse(first.body).voiceStatus,'off');
 assert.equal(requests[0].body.previous_interaction_id,undefined);
 assert.ok(requests[0].body.system_instruction.includes(readFileSync('netlify/functions/sadeq-source-of-truth.md','utf8').trim()));
 const second = await send('v1_fixture');
@@ -62,7 +63,7 @@ try {
     assert.equal(bodies[0].model,'gemini-3.1-flash-lite');
     assert.equal(bodies[1].model,'gemini-3.6-flash');
     assert.deepEqual(bodies[1],{...bodies[0],model:bodies[1].model});
-    globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, [8500,10500,8000].includes(ms) ? 50 : ms, ...args);
+    globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, [8500,10500,14000].includes(ms) ? 50 : ms, ...args);
     let cancelled = 0;
     globalThis.fetch = (input, init) => new Promise((_,reject) => {
         (init?.signal || input.signal).addEventListener('abort', () => {
@@ -80,11 +81,19 @@ try {
     assert.equal(text.statusCode,200);
     assert.ok(JSON.parse(text.body).answer);
     assert.equal(JSON.parse(text.body).audioBase64,null);
+    assert.equal(JSON.parse(text.body).voiceStatus,'timeout');
     assert.equal(cancelled,3);
     globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? new Response('audio') : success(input,init);
     const spoken = JSON.parse((await handler(event)).body);
     assert.equal(spoken.voiceProvider,'elevenlabs');
+    assert.equal(spoken.voiceStatus,'ready');
+    assert.equal(spoken.speechText,spoken.answer);
     assert.ok(spoken.audioBase64);
+    globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? new Response('private provider details',{status:401}) : success(input,init);
+    const unavailable = JSON.parse((await handler(event)).body);
+    assert.equal(unavailable.voiceStatus,'unavailable');
+    assert.equal(unavailable.audioBase64,null);
+    assert.ok(unavailable.answer);
 } finally {
     globalThis.fetch = success;
     globalThis.setTimeout = realTimer;

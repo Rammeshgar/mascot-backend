@@ -260,7 +260,7 @@ async function createElevenLabsSpeech(text, signal) {
             Accept: "audio/mpeg",
         },
         body: JSON.stringify({
-            text: sanitizeForSpeech(text),
+            text,
             model_id: elevenLabsModel,
             voice_settings: {
                 stability:
@@ -293,22 +293,14 @@ async function createElevenLabsSpeech(text, signal) {
     });
 
     if (!response.ok) {
-        const details = await response
-            .text()
-            .catch(() => "");
-
-        throw new Error(
-            `ElevenLabs ${response.status}: ${details.slice(
-                0,
-                300
-            )}`
-        );
+        throw Object.assign(new Error("Speech provider rejected request"), {status: response.status});
     }
 
     const audioBuffer = Buffer.from(
         await response.arrayBuffer()
     );
 
+    if (!audioBuffer.length) throw new Error("Empty speech response");
     return audioBuffer.toString("base64");
 }
 
@@ -382,7 +374,7 @@ export const handler = async (event) => {
             // that the bundled knowledge documents could not be verified.
         }
         headers["X-Chat-Provider"] = "gemini";
-        headers["X-Chat-Revision"] = "bounded-3";
+        headers["X-Chat-Revision"] = "voice-1";
         return {
             statusCode: 204,
             headers,
@@ -521,7 +513,9 @@ export const handler = async (event) => {
 
         let audioBase64 = null;
         let voiceProvider = null;
-        const voiceBudget = Math.min(8000, 26000 - (Date.now() - started));
+        const voiceBudget = Math.min(14000, 26000 - (Date.now() - started));
+        let voiceStatus = body.voice === false ? "off" : voiceBudget < 1000 ? "timeout" : "unavailable";
+        const speechText = sanitizeForSpeech(answer);
 
         if (
             body.voice !== false && voiceBudget >= 1000 &&
@@ -530,17 +524,20 @@ export const handler = async (event) => {
             elevenLabsModel
         ) {
             try {
-                audioBase64 = await bounded(voiceBudget, signal => createElevenLabsSpeech(answer, signal));
+                audioBase64 = await bounded(voiceBudget, signal => createElevenLabsSpeech(speechText, signal));
 
                 if (audioBase64) {
-                    voiceProvider =
-                        "elevenlabs";
+                    voiceProvider = "elevenlabs";
+                    voiceStatus = "ready";
                 }
             } catch (ttsError) {
-                console.warn("Voice unavailable", getErrorStatus(ttsError), Date.now() - started);
+                const status = getErrorStatus(ttsError);
+                voiceStatus = status === 504 ? "timeout" : "unavailable";
+                console.warn("Voice unavailable", status, Date.now() - started);
             }
         }
 
+        if (body.voice !== false) console.info("Speech result", voiceStatus, Date.now() - started);
         return jsonResponse(
             200,
             {
@@ -557,6 +554,8 @@ export const handler = async (event) => {
                         : null,
 
                 voiceProvider,
+                voiceStatus,
+                speechText: audioBase64 ? speechText : undefined,
             },
             origin
         );
