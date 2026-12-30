@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 process.env.GEMINI_API_KEY = 'offline-test-key';
-process.env.GEMINI_CHAT_MODEL = 'gemini-3.6-flash';
-process.env.GEMINI_CHAT_FALLBACK_MODEL = 'gemini-3.1-flash-lite';
+delete process.env.GEMINI_CHAT_MODEL;
+delete process.env.GEMINI_MODEL;
+delete process.env.GEMINI_CHAT_FALLBACK_MODEL;
 process.env.ELEVENLABS_API_KEY = 'offline-test-voice';
 process.env.ELEVENLABS_VOICE_ID = 'offline-test-voice';
 process.env.ELEVENLABS_MODEL = 'eleven_flash_v2_5';
@@ -58,7 +59,8 @@ try {
     };
     assert.equal((await send('v1_fixture')).statusCode,200);
     assert.equal(bodies.length,2);
-    assert.equal(bodies[1].model,'gemini-3.1-flash-lite');
+    assert.equal(bodies[0].model,'gemini-3.1-flash-lite');
+    assert.equal(bodies[1].model,'gemini-3.6-flash');
     assert.deepEqual(bodies[1],{...bodies[0],model:bodies[1].model});
     globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, [8500,10500,8000].includes(ms) ? 50 : ms, ...args);
     let cancelled = 0;

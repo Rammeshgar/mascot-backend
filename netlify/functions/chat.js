@@ -19,12 +19,13 @@ const geminiApiKey =
     process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY ||
     "";
 
-const geminiModel =
-    process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_MODEL ||
-    "gemini-3.6-flash";
+// Prefer short interactive replies. Respect an explicit operator override.
+const fastModel = "gemini-3.1-flash-lite";
+const geminiModel = process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_MODEL || fastModel;
 
 const ai = geminiApiKey ? new GoogleGenAI({ apiKey: geminiApiKey }) : null;
-const fallbackModel = process.env.GEMINI_CHAT_FALLBACK_MODEL ?? "gemini-3.1-flash-lite";
+const fallbackModel = process.env.GEMINI_CHAT_FALLBACK_MODEL ??
+    (geminiModel === fastModel ? "gemini-3.6-flash" : fastModel);
 
 // Keep CORS and JSON under our control before the 30s hosting cutoff.
 // Bound the entire call, including reading the body and any SDK overhead.
@@ -381,7 +382,7 @@ export const handler = async (event) => {
             // that the bundled knowledge documents could not be verified.
         }
         headers["X-Chat-Provider"] = "gemini";
-        headers["X-Chat-Revision"] = "bounded-2";
+        headers["X-Chat-Revision"] = "bounded-3";
         return {
             statusCode: 204,
             headers,
