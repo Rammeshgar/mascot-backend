@@ -84,6 +84,12 @@ try {
     assert.equal(JSON.parse(text.body).voiceStatus,'timeout');
     assert.equal(cancelled,3);
     globalThis.fetch = (input,init) => String(input).includes('api.elevenlabs.io') ? new Response('audio') : success(input,init);
+    const ticket = JSON.parse(first.body).speechTicket;
+    assert.ok(ticket?.text);
+    const replay = speechTicket => handler({...event,body:JSON.stringify({speechTicket})});
+    assert.equal((await replay({...ticket,text:'Unauthorized speech'})).statusCode,403);
+    assert.equal((await replay({...ticket,expires:0})).statusCode,403);
+    assert.ok(JSON.parse((await replay(ticket)).body).audioBase64);
     const spoken = JSON.parse((await handler(event)).body);
     assert.equal(spoken.voiceProvider,'elevenlabs');
     assert.equal(spoken.voiceStatus,'ready');

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { GoogleGenAI } from "@google/genai";
 
 /* -------------------------------------------------------------------------- */
@@ -342,6 +342,27 @@ async function requestInteraction(params) {
 /* Netlify Function                                                            */
 /* -------------------------------------------------------------------------- */
 
+// Authorize only speech text produced by this service, never arbitrary client text.
+function signSpeech(text, expires) {
+    return createHmac("sha256", geminiApiKey)
+        .update(JSON.stringify(["atelier-speech-v1", expires, text])).digest("base64url");
+}
+
+async function playReply(ticket, origin) {
+    const {text, expires, signature} = ticket || {};
+    if (typeof text !== "string" || !text || text.length > 1100 ||
+        !Number.isSafeInteger(expires) || expires <= Date.now() ||
+        typeof signature !== "string" || !/^[\w-]{43}$/.test(signature) ||
+        !timingSafeEqual(Buffer.from(signature), Buffer.from(signSpeech(text, expires)))) {
+        return jsonResponse(403, {error:"Invalid or expired voice request."}, origin);
+    }
+    try {
+        const audioBase64 = await bounded(16000, signal => createElevenLabsSpeech(text, signal));
+        if (audioBase64) return jsonResponse(200, {audioBase64, speechText:text, voiceProvider:"elevenlabs"}, origin);
+    } catch { /* Leave the original text accessible. */ }
+    return jsonResponse(503, {error:"Voice unavailable. Try again."}, origin);
+}
+
 export const handler = async (event) => {
     const started = Date.now();
     const method = String(
@@ -374,7 +395,7 @@ export const handler = async (event) => {
             // that the bundled knowledge documents could not be verified.
         }
         headers["X-Chat-Provider"] = "gemini";
-        headers["X-Chat-Revision"] = "voice-1";
+        headers["X-Chat-Revision"] = "voice-2";
         return {
             statusCode: 204,
             headers,
@@ -428,6 +449,7 @@ export const handler = async (event) => {
         );
     }
 
+    if (body?.speechTicket) return playReply(body.speechTicket, origin);
     const message =
         typeof body.message === "string"
             ? body.message.trim()
@@ -538,6 +560,7 @@ export const handler = async (event) => {
         }
 
         if (body.voice !== false) console.info("Speech result", voiceStatus, Date.now() - started);
+        const expires = Date.now() + 3600000;
         return jsonResponse(
             200,
             {
@@ -555,6 +578,8 @@ export const handler = async (event) => {
 
                 voiceProvider,
                 voiceStatus,
+                speechTicket: !audioBase64 && speechText && elevenLabsApiKey && elevenLabsVoiceId
+                    ? {text:speechText, expires, signature:signSpeech(speechText, expires)} : undefined,
                 speechText: audioBase64 ? speechText : undefined,
             },
             origin

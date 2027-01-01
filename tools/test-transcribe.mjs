@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+process.env.GEMINI_API_KEY='fixture';
+delete process.env.GEMINI_TRANSCRIBE_MODEL;
+delete process.env.GEMINI_TRANSCRIBE_FALLBACK_MODEL;
+const {handler}=await import('../netlify/functions/transcribe.js');
+const origin='https://rammeshgar.github.io';
+const send=()=>handler({httpMethod:'POST',headers:{origin},body:JSON.stringify({audioBase64:'YQ==',mimeType:'audio/webm;codecs=opus'})});
+const calls=[];
+const realTimer=globalThis.setTimeout;
+globalThis.setTimeout=(fn,ms,...args)=>realTimer(fn,[9500,12500].includes(ms)?80:ms,...args);
+let hang=false;
+globalThis.fetch=async (url,options)=>{
+    calls.push(String(url));
+    if(calls.length===1||hang)return new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('Stopped'))));
+    return Response.json({candidates:[{content:{role:'model',parts:[{text:'Testing speech'}]}}]});
+};
+const result=await send();
+assert.equal(JSON.parse(result.body).transcript,'Testing speech');
+assert.equal(calls.length,2);
+assert.match(calls[0],/gemini-3.1-flash-lite/);
+assert.match(calls[1],/gemini-3.6-flash/);
+hang=true;
+const failure=await send();
+assert.equal(failure.statusCode,502);
+assert.equal(failure.headers['Access-Control-Allow-Origin'],origin);
+assert.equal(calls.length,4);
+console.log('PASS slow transcription, alternate model and two stalled calls');

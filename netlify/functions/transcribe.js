@@ -13,7 +13,8 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
-const model = process.env.GEMINI_TRANSCRIBE_MODEL || process.env.GEMINI_MODEL || "";
+const model = process.env.GEMINI_TRANSCRIBE_MODEL || "gemini-3.1-flash-lite";
+const fallback = process.env.GEMINI_TRANSCRIBE_FALLBACK_MODEL || "gemini-3.6-flash";
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 const ALLOWED_AUDIO_TYPES = new Set([
     "audio/webm",
@@ -86,9 +87,12 @@ export async function handler(event) {
     if (!ALLOWED_AUDIO_TYPES.has(mimeType)) return response(415, { error: "Unsupported audio format." }, origin);
     if (isClearlySilentPcmWav(audioBase64, mimeType)) return response(422, { error: "No speech was detected." }, origin);
 
-    try {
-        const result = await ai.models.generateContent({
-            model,
+    async function recognize(target, ms) {
+        const controller = new AbortController();
+        let timer;
+        try {
+        return await Promise.race([ai.models.generateContent({
+            model: target,
             contents: [
                 {
                     text: "Transcribe this spoken question accurately. Return only the words that were clearly spoken, with no label, commentary, quotation marks, or markdown. Preserve the speaker's language. Never infer a question from silence, background noise, room tone, or an unclear recording. If no intelligible speech is present, return exactly [NO_SPEECH].",
@@ -96,9 +100,24 @@ export async function handler(event) {
                 { inlineData: { data: audioBase64, mimeType } },
             ],
             config: {
+                abortSignal: controller.signal,
+                ...(target === "gemini-3.1-flash-lite" ? {thinkingConfig: {thinkingLevel:"minimal"}} : {}),
                 temperature: 0,
                 maxOutputTokens: 300,
             },
+        }), new Promise((_,reject) => {
+            timer = setTimeout(() => {
+                reject(Object.assign(new Error("Speech deadline"), {status:504}));
+                controller.abort();
+            }, ms);
+        })]);
+        } finally { clearTimeout(timer); }
+    }
+
+    try {
+        const result = await recognize(model, 9500).catch(error => {
+            if (model === fallback || [401,403,429].includes(error.status)) throw error;
+            return recognize(fallback, 12500);
         });
 
         const transcript = String(result.text || "")
